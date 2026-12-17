@@ -20,4 +20,28 @@ describe('ImageCard', () => {
     render(<ImageCard src="/test.jpg" alt="No title" />)
     expect(screen.queryByText(/.+/)).not.toBeInTheDocument()
   })
+
+  it('shows the full title and album name and invokes its actions', () => {
+    const handleUpload = jest.fn()
+    const handleDelete = jest.fn()
+    const fullTitle = 'A very long image title'
+
+    render(
+      <ImageCard
+        src="/test.jpg"
+        alt={fullTitle}
+        title={fullTitle}
+        albumTitle="Summer"
+        onUpload={handleUpload}
+        onDelete={handleDelete}
+      />
+    )
+
+    expect(screen.getByText('Summer')).toBeInTheDocument()
+    expect(screen.getByText(fullTitle)).toHaveAttribute('title', fullTitle)
+    fireEvent.click(screen.getByRole('button', { name: 'Загрузить' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Удалить' }))
+    expect(handleUpload).toHaveBeenCalledTimes(1)
+    expect(handleDelete).toHaveBeenCalledTimes(1)
+  })
 })

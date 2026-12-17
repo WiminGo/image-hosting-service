@@ -78,6 +78,24 @@ describe('App', () => {
     expect(await screen.findByText(/нет ни одного альбома/)).toBeInTheDocument()
   })
 
+  it('deletes an image from its album', async () => {
+    fetchMock
+      .mockReturnValueOnce(reply([{
+        id: 'a1',
+        title: 'Поход',
+        coverUrl: '/uploads/1.png',
+        images: [{ id: 'i1', albumId: 'a1', title: 'Пик', src: '/uploads/1.png' }],
+      }]))
+      .mockReturnValueOnce(reply({ id: 'i1', albumId: 'a1', title: 'Пик', src: '/uploads/1.png' }))
+
+    renderApp('/album/a1')
+    await screen.findByText('1 изображение в этом альбоме')
+    click('Удалить')
+
+    expect(await screen.findByText('В альбоме пока пусто. Добавьте первое изображение.')).toBeInTheDocument()
+    expect(fetchMock).toHaveBeenLastCalledWith('/api/images/i1', { method: 'DELETE' })
+  })
+
   it('shows the 404 page', async () => {
     fetchMock.mockReturnValueOnce(reply([]))
     renderApp('/nope')

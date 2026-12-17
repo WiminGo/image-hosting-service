@@ -1,4 +1,6 @@
-import { Button, ImageCard } from '@image-host/ui'
+import { useState } from 'react'
+
+import { Button, ImageGallery } from '@image-host/ui'
 import { useParams, useNavigate } from 'react-router-dom'
 
 import NotFoundPage from './NotFoundPage'
@@ -7,7 +9,8 @@ import { useAlbums } from '../context/albumsContext'
 const AlbumPage = () => {
   const { id } = useParams<{ id: string }>()
   const navigate = useNavigate()
-  const { albums } = useAlbums()
+  const { albums, removeImage } = useAlbums()
+  const [error, setError] = useState('')
   const album = albums.find((item) => item.id === id)
 
   if (!album) {
@@ -28,17 +31,17 @@ const AlbumPage = () => {
       {album.images.length === 0 && (
         <p className="status">В альбоме пока пусто. Добавьте первое изображение.</p>
       )}
-      <div className="images-grid">
-        {album.images.map((image) => (
-          <ImageCard
-            key={image.id}
-            src={image.src}
-            alt={image.title}
-            title={image.title}
-            onClick={() => navigate(`/image/${image.id}`)}
-          />
-        ))}
-      </div>
+      {error && <p className="form-error" role="alert">{error}</p>}
+      <ImageGallery
+        images={album.images}
+        albumTitle={album.title}
+        onImageClick={(image) => navigate(`/image/${image.id}`)}
+        onUpload={() => navigate(`/upload?albumId=${album.id}`)}
+        onDelete={(image) => {
+          setError('')
+          void removeImage(image.id).catch((failure: Error) => setError(failure.message))
+        }}
+      />
     </>
   )
 }

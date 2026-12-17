@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 
 import { AlbumsContext } from './albumsContext'
-import { createAlbum, fetchAlbums, uploadImage } from '../api/albums'
+import { createAlbum, deleteImage, fetchAlbums, uploadImage } from '../api/albums'
 
 import type { Album } from '../types'
 
@@ -39,8 +39,26 @@ export const AlbumsProvider = ({ children }: { children: ReactNode }) => {
       : album))
   }
 
+  const removeImage = async (id: string) => {
+    const image = await deleteImage(id)
+
+    setAlbums((list) => list.map((album) => {
+      if (album.id !== image.albumId) {
+        return album
+      }
+
+      const images = album.images.filter((item) => item.id !== id)
+
+      return {
+        ...album,
+        images,
+        coverUrl: album.coverUrl === image.src ? images[0]?.src ?? '' : album.coverUrl,
+      }
+    }))
+  }
+
   return (
-    <AlbumsContext.Provider value={{ albums, loading, error, reload, addAlbum, addImage }}>
+    <AlbumsContext.Provider value={{ albums, loading, error, reload, addAlbum, addImage, removeImage }}>
       {children}
     </AlbumsContext.Provider>
   )

@@ -5,19 +5,19 @@
 ## 📸 Скриншоты
 
 ### Главная страница — список альбомов
-![Главная страница](docs/screenshots/home.png)
+![Главная страница](lab6/docs/screenshots/home.png)
 
 ### Создание альбома
-![Главная страница](docs/screenshots/makeAlbum.png)
+![Главная страница](lab6/docs/screenshots/makeAlbum.png)
 
 ### Страница альбома — галерея изображений
-![Альбом](docs/screenshots/album.png)
+![Альбом](lab6/docs/screenshots/album.png)
 
 ### Загрузка изображения
-![Альбом](docs/screenshots/imageUpload.png)
+![Альбом](lab6/docs/screenshots/imageUpload.png)
 
 ### Просмотр изображения
-![Альбом](docs/screenshots/image.png)
+![Альбом](lab6/docs/screenshots/image.png)
 
 ## MVP
 
@@ -37,15 +37,19 @@
 ## 📁 Структура проекта
 
 ```
-image-hosting-service/
-├── apps/
-│   ├── client/          # SPA на React 19 + Vite
-│   └── server/          # REST API на Express
-├── packages/
-│   └── ui/              # Библиотека переиспользуемых React-компонентов
-├── architecture.md      # Архитектура проекта
-├── mvp.md               # Функциональные требования к MVP
-└── README.md            # Данный файл
+js_coursework/
+├── lab5/                  # Предыдущая лабораторная работа
+├── lab6/                  # Image Hosting Service
+│   ├── apps/
+│   │   ├── client/        # SPA на React 19 + Vite
+│   │   └── server/        # REST API на Express
+│   ├── packages/
+│   │   └── ui/            # Переиспользуемые React-компоненты
+│   └── docs/
+│       └── screenshots/
+├── architecture.md       # Архитектура проекта
+├── mvp.md                # Функциональные требования к MVP
+└── README.md             # Данный файл
 ```
 
 ## 🚀 Быстрый старт
@@ -53,6 +57,7 @@ image-hosting-service/
 ### 1. Установка зависимостей
 
 ```bash
+cd lab6
 npm install
 ```
 
@@ -146,6 +151,7 @@ npm run lint:fix
 | `Select` | Выпадающий список с вариантами |
 | `FileUpload` | Зона выбора файла |
 | `ImageCard` | Карточка изображения с опциональным заголовком |
+| `ImageGallery` | Галерея, получающая изображения и действия через props |
 | `AlbumCard` | Карточка альбома с обложкой и счётчиком |
 
 Покрытие библиотеки: **Statements 97%**, **Branches 89%**, **Functions 93%**, **Lines 96%**.

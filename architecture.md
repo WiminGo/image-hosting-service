@@ -6,20 +6,22 @@
 
 ## Структура
 ```text
-image-hosting-service/
-├── apps/
-│   ├── client/src/
-│   │   ├── api/albums.ts            # HTTP-запросы к серверу
-│   │   ├── components/AlbumsGate.tsx # загрузка и ошибка
-│   │   ├── context/                 # albumsContext.ts, AlbumsProvider.tsx
-│   │   ├── pages/                   # Home, Album, Upload, ImageViewer, NotFound
-│   │   ├── App.tsx, App.test.tsx, main.tsx
-│   │   └── types.ts, index.css, setupTests.ts
-│   └── server/
-│       ├── src/                     # index.ts (запуск), app.ts (API), store.ts (JSON), app.test.ts
-│       ├── data/db.json             # метаданные (создаётся при работе)
-│       └── uploads/                 # файлы (создаётся при работе)
-├── packages/ui/src/                 # компоненты, их тесты, index.ts, setupTests.ts
+js_coursework/
+├── lab6/
+│   ├── apps/
+│   │   ├── client/src/
+│   │   │   ├── api/albums.ts            # HTTP-запросы к серверу
+│   │   │   ├── components/AlbumsGate.tsx # загрузка и ошибка
+│   │   │   ├── context/                 # albumsContext.ts, AlbumsProvider.tsx
+│   │   │   ├── pages/                   # Home, Album, Upload, ImageViewer, NotFound
+│   │   │   ├── App.tsx, App.test.tsx, main.tsx
+│   │   │   └── types.ts, index.css, setupTests.ts
+│   │   └── server/
+│   │       ├── src/                     # index.ts (запуск), app.ts (API), store.ts (JSON), app.test.ts
+│   │       ├── data/db.json             # метаданные (создаётся при работе)
+│   │       └── uploads/                 # файлы (создаётся при работе)
+│   ├── packages/ui/src/                 # компоненты, их тесты, index.ts, setupTests.ts
+│   └── docs/screenshots/                # скриншоты приложения
 ├── architecture.md
 ├── mvp.md
 └── README.md
@@ -52,6 +54,7 @@ image-hosting-service/
 | `Select` | Выпадающий список с вариантами |
 | `FileUpload` | Зона выбора файла (input type="file") |
 | `ImageCard` | Карточка изображения с опциональным заголовком |
+| `ImageGallery` | Галерея, которая получает изображения и обработчики действий через props |
 | `AlbumCard` | Карточка альбома с обложкой и счётчиком изображений |
 
 Каждый компонент покрыт юнит-тестами. Общее покрытие библиотеки: **Statements 97%**, **Branches 89%**, **Functions 93%**, **Lines 96%**.
@@ -61,7 +64,7 @@ image-hosting-service/
 | Страница | Файл | Описание |
 |---|---|---|
 | Главная | `HomePage.tsx` | Список альбомов + форма создания нового альбома |
-| Альбом | `AlbumPage.tsx` | Галерея изображений выбранного альбома |
+| Альбом | `AlbumPage.tsx` | Страница альбома, отображает переиспользуемый `ImageGallery` |
 | Загрузка | `UploadPage.tsx` | Форма загрузки изображения с выбором альбома |
 | Просмотр | `ImageViewerPage.tsx` | Полноразмерный предпросмотр изображения |
 
@@ -85,7 +88,7 @@ BrowserRouter
 
 ## Взаимодействие проектов
 
-Клиент использует `@image-host/ui` как workspace-зависимость. Запросы `/api` и `/uploads` в dev-режиме Vite проксирует на `http://localhost:3000`.
+Клиент использует `@image-host/ui` как workspace-зависимость. Запросы `/api` и `/uploads` в dev-режиме Vite проксирует на `http://localhost:3000`. `ImageGallery` принимает список объектов и обработчики через props; карточка показывает название альбома, а полная подпись доступна при наведении.
 
 ## API
 
@@ -95,6 +98,7 @@ BrowserRouter
 | `GET /api/albums` | — | `200 Album[]` |
 | `POST /api/albums` | JSON `{ title }` | `201 Album`, `400 { error }` |
 | `POST /api/images` | multipart: `image`, `title`, `albumId` | `201 Image`, `400 { error }` |
+| `DELETE /api/images/:id` | — | `200 Image`, `404 { error }` |
 | `GET /uploads/:file` | — | файл изображения |
 
 Принимаются JPEG, PNG, GIF и WebP размером до 5 МБ.

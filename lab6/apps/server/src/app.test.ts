@@ -44,18 +44,26 @@ describe('API', () => {
   it('creates an album and stores an image in it', async () => {
     const album = await (await postAlbum('Горы')).json() as { id: string }
 
-    expect((await postImage(album.id, 'image/png')).status).toBe(201)
+    const uploadResponse = await postImage(album.id, 'image/png')
 
-    const albums = await (await fetch(`${url}/albums`)).json() as { images: unknown[] }[]
+    expect(uploadResponse.status).toBe(201)
+
+    const image = await uploadResponse.json() as { id: string }
+    let albums = await (await fetch(`${url}/albums`)).json() as { images: unknown[] }[]
 
     expect(albums[0].images).toHaveLength(1)
     expect(readdirSync(uploadDir)).toHaveLength(1)
+    expect((await fetch(`${url}/images/${image.id}`, { method: 'DELETE' })).status).toBe(200)
+    albums = await (await fetch(`${url}/albums`)).json() as { images: unknown[] }[]
+    expect(albums[0].images).toHaveLength(0)
+    expect(readdirSync(uploadDir)).toHaveLength(0)
+    expect((await fetch(`${url}/images/${image.id}`, { method: 'DELETE' })).status).toBe(404)
   })
 
   it('rejects invalid data and leaves no extra files', async () => {
     expect((await postAlbum(' ')).status).toBe(400)
     expect((await postImage('missing', 'image/png')).status).toBe(400)
     expect((await postImage('missing', 'text/plain')).status).toBe(400)
-    expect(readdirSync(uploadDir)).toHaveLength(1)
+    expect(readdirSync(uploadDir)).toHaveLength(0)
   })
 })

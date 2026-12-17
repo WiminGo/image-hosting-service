@@ -17,13 +17,17 @@ a { color: var(--accent); }
 .page-head .page-title, .page-head .page-subtitle { margin-bottom: 0; }
 
 .albums-grid, .images-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 20px; }
-.ui-album-card, .ui-image-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; cursor: pointer; transition: transform 0.15s, box-shadow 0.15s; }
+.ui-album-card, .ui-image-card { background: #fff; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; transition: transform 0.15s, box-shadow 0.15s; }
 .ui-album-card:hover, .ui-image-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(28, 35, 51, 0.12); }
 .ui-album-card__cover img, .ui-image-card__image { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .ui-album-card__info, .ui-image-card__title { padding: 14px 16px; }
 .ui-album-card__title { font-size: 17px; }
 .ui-album-card__count { color: var(--muted); font-size: 13px; }
-.ui-image-card__title { font-weight: 500; }
+.ui-image-card__preview { display: block; width: 100%; border: 0; background: transparent; color: inherit; text-align: left; font: inherit; cursor: pointer; }
+.ui-image-card__title { overflow: hidden; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.ui-image-card__album { padding: 0 16px 14px; color: var(--muted); font-size: 13px; }
+.ui-image-card__actions { display: flex; gap: 8px; padding: 0 16px 14px; }
+.ui-image-card__actions button { padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); font: inherit; cursor: pointer; }
 
 .ui-button { padding: 10px 20px; border: 0; border-radius: 10px; background: var(--accent); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
 .ui-button:hover { background: var(--accent-dark); }

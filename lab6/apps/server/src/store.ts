@@ -61,5 +61,19 @@ export const createStore = (dbFile: string) => {
 
       return image
     },
+    removeImage(id: string): Image | undefined {
+      const db = read()
+      const index = db.images.findIndex((image) => image.id === id)
+
+      if (index === -1) {
+        return undefined
+      }
+
+      const [image] = db.images.splice(index, 1)
+
+      write(db)
+
+      return image
+    },
   }
 }

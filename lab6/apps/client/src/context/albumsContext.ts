@@ -9,6 +9,7 @@ export interface AlbumsState {
   reload: () => void
   addAlbum: (title: string) => Promise<void>
   addImage: (albumId: string, title: string, file: File) => Promise<void>
+  removeImage: (id: string) => Promise<void>
 }
 
 export const AlbumsContext = createContext<AlbumsState | null>(null)

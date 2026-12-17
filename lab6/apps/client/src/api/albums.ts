@@ -29,3 +29,7 @@ export const uploadImage = (albumId: string, title: string, file: File) => {
 
   return request<Image>('/api/images', { method: 'POST', body: form })
 }
+
+export const deleteImage = (id: string) => request<Image>(`/api/images/${id}`, {
+  method: 'DELETE'
+})

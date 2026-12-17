@@ -1,5 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { mkdirSync, unlinkSync } from 'node:fs'
+import path from 'node:path'
 
 import cors from 'cors'
 import express, { NextFunction, Request, Response } from 'express'
@@ -80,6 +81,19 @@ export const createApp = ({ dbFile, uploadDir }: AppOptions) => {
     }
 
     res.status(201).json(store.addImage({ albumId, title, src: `/uploads/${req.file.filename}` }))
+  })
+
+  app.delete('/api/images/:id', (req: Request, res: Response) => {
+    const image = store.removeImage(req.params.id)
+
+    if (!image) {
+      res.status(404).json({ error: 'Изображение не найдено' })
+
+      return
+    }
+
+    unlinkSync(path.join(uploadDir, path.basename(image.src)))
+    res.json(image)
   })
 
   // Express распознаёт обработчик ошибок по четырём аргументам
