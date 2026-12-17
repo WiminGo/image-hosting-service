@@ -15,10 +15,13 @@ export const Input: React.FC<InputProps> = ({
   placeholder = '',
   type = 'text'
 }) => {
+  const inputId = React.useId()
+
   return (
     <div className="ui-input">
-      <label className="ui-input__label">{label}</label>
+      <label className="ui-input__label" htmlFor={inputId}>{label}</label>
       <input
+        id={inputId}
         type={type}
         className="ui-input__field"
         value={value}

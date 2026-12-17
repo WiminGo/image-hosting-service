@@ -32,4 +32,24 @@ describe('AlbumCard', () => {
     // Просто проверяем, что не падает
     expect(card).toBeInTheDocument()
   })
+
+  it('deletes the album without opening it', () => {
+    const handleClick = jest.fn()
+    const handleDelete = jest.fn()
+
+    render(
+      <AlbumCard
+        title="Shared"
+        coverUrl="/shared.jpg"
+        imagesCount={2}
+        onClick={handleClick}
+        onDelete={handleDelete}
+      />
+    )
+
+    fireEvent.click(screen.getByRole('button', { name: 'Удалить альбом' }))
+
+    expect(handleDelete).toHaveBeenCalledTimes(1)
+    expect(handleClick).not.toHaveBeenCalled()
+  })
 })

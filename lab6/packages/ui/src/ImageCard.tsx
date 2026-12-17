@@ -5,9 +5,11 @@ export interface ImageCardProps {
   alt: string
   title?: string
   albumTitle?: string
+  uploadedBy?: string
+  isFavorite?: boolean
   onClick?: () => void
-  onUpload?: () => void
   onDelete?: () => void
+  onFavoriteToggle?: () => void
 }
 
 export const ImageCard: React.FC<ImageCardProps> = ({
@@ -15,9 +17,11 @@ export const ImageCard: React.FC<ImageCardProps> = ({
   alt,
   title,
   albumTitle,
+  uploadedBy,
+  isFavorite = false,
   onClick,
-  onUpload,
   onDelete,
+  onFavoriteToggle,
 }) => {
   return (
     <article className="ui-image-card">
@@ -25,10 +29,22 @@ export const ImageCard: React.FC<ImageCardProps> = ({
         <img src={src} alt={alt} className="ui-image-card__image" />
         {title && <div className="ui-image-card__title" title={title}>{title}</div>}
         {albumTitle && <div className="ui-image-card__album">{albumTitle}</div>}
+        {uploadedBy && <div className="ui-image-card__uploader">Загрузил: {uploadedBy}</div>}
       </button>
-      {(onUpload || onDelete) && (
+      {(onFavoriteToggle || onDelete) && (
         <div className="ui-image-card__actions">
-          {onUpload && <button type="button" onClick={onUpload}>Загрузить</button>}
+          {onFavoriteToggle && (
+            <button
+              type="button"
+              className={`ui-image-card__favorite${isFavorite ? ' is-favorite' : ''}`}
+              aria-label={isFavorite ? 'Убрать из избранного' : 'В избранное'}
+              aria-pressed={isFavorite}
+              onClick={onFavoriteToggle}
+            >
+              <span aria-hidden="true">{isFavorite ? '★' : '☆'}</span>
+              {isFavorite ? 'В избранном' : 'В избранное'}
+            </button>
+          )}
           {onDelete && <button type="button" onClick={onDelete}>Удалить</button>}
         </div>
       )}

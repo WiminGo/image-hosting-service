@@ -17,7 +17,7 @@ const UploadPage = () => {
 
   const albumOptions = albums.map((album) => ({
     value: album.id,
-    label: album.title
+    label: album.isShared ? `${album.title} · Общий` : album.title
   }))
 
   const handleUpload = async () => {
@@ -47,7 +47,7 @@ const UploadPage = () => {
     <>
       <h1 className="page-title">Загрузка изображения</h1>
       <p className="page-subtitle">
-        Добавьте новое изображение в один из ваших альбомов
+        Добавьте изображение в личный или общий альбом
       </p>
       <div className="upload-form">
         <FileUpload onFileSelect={setSelectedFile} />

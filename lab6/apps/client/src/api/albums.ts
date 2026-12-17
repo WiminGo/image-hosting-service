@@ -14,10 +14,14 @@ const request = async <T>(url: string, init?: RequestInit): Promise<T> => {
 
 export const fetchAlbums = () => request<Album[]>('/api/albums')
 
-export const createAlbum = (title: string) => request<Album>('/api/albums', {
+export const createAlbum = (title: string, isShared: boolean) => request<Album>('/api/albums', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
-  body: JSON.stringify({ title })
+  body: JSON.stringify({ title, isShared })
+})
+
+export const deleteAlbum = (id: string) => request<{ id: string }>(`/api/albums/${id}`, {
+  method: 'DELETE',
 })
 
 export const uploadImage = (albumId: string, title: string, file: File) => {
@@ -33,3 +37,10 @@ export const uploadImage = (albumId: string, title: string, file: File) => {
 export const deleteImage = (id: string) => request<Image>(`/api/images/${id}`, {
   method: 'DELETE'
 })
+
+export const setImageFavorite = (id: string, isFavorite: boolean) =>
+  request<{ isFavorite: boolean }>(`/api/images/${id}/favorite`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ isFavorite }),
+  })

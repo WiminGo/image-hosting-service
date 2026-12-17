@@ -2,7 +2,14 @@ import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 
 import { AlbumsContext } from './albumsContext'
-import { createAlbum, deleteImage, fetchAlbums, uploadImage } from '../api/albums'
+import {
+  createAlbum,
+  deleteAlbum,
+  deleteImage,
+  fetchAlbums,
+  setImageFavorite,
+  uploadImage,
+} from '../api/albums'
 
 import type { Album } from '../types'
 
@@ -25,10 +32,15 @@ export const AlbumsProvider = ({ children }: { children: ReactNode }) => {
     setAttempt((value) => value + 1)
   }
 
-  const addAlbum = async (title: string) => {
-    const album = await createAlbum(title)
+  const addAlbum = async (title: string, isShared: boolean) => {
+    const album = await createAlbum(title, isShared)
 
     setAlbums((list) => [...list, album])
+  }
+
+  const removeAlbum = async (id: string) => {
+    await deleteAlbum(id)
+    setAlbums((list) => list.filter((album) => album.id !== id))
   }
 
   const addImage = async (albumId: string, title: string, file: File) => {
@@ -57,8 +69,21 @@ export const AlbumsProvider = ({ children }: { children: ReactNode }) => {
     }))
   }
 
+  const setFavorite = async (id: string, isFavorite: boolean) => {
+    const result = await setImageFavorite(id, isFavorite)
+
+    setAlbums((list) => list.map((album) => ({
+      ...album,
+      images: album.images.map((image) =>
+        image.id === id ? { ...image, isFavorite: result.isFavorite } : image
+      ),
+    })))
+  }
+
   return (
-    <AlbumsContext.Provider value={{ albums, loading, error, reload, addAlbum, addImage, removeImage }}>
+    <AlbumsContext.Provider
+      value={{ albums, loading, error, reload, addAlbum, removeAlbum, addImage, removeImage, setFavorite }}
+    >
       {children}
     </AlbumsContext.Provider>
   )

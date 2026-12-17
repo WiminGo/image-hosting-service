@@ -7,9 +7,11 @@ export interface AlbumsState {
   loading: boolean
   error: string
   reload: () => void
-  addAlbum: (title: string) => Promise<void>
+  addAlbum: (title: string, isShared: boolean) => Promise<void>
+  removeAlbum: (id: string) => Promise<void>
   addImage: (albumId: string, title: string, file: File) => Promise<void>
   removeImage: (id: string) => Promise<void>
+  setFavorite: (id: string, isFavorite: boolean) => Promise<void>
 }
 
 export const AlbumsContext = createContext<AlbumsState | null>(null)

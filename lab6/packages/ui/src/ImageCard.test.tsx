@@ -21,8 +21,7 @@ describe('ImageCard', () => {
     expect(screen.queryByText(/.+/)).not.toBeInTheDocument()
   })
 
-  it('shows the full title and album name and invokes its actions', () => {
-    const handleUpload = jest.fn()
+  it('shows the full title and album name, and invokes delete without an upload action', () => {
     const handleDelete = jest.fn()
     const fullTitle = 'A very long image title'
 
@@ -32,16 +31,35 @@ describe('ImageCard', () => {
         alt={fullTitle}
         title={fullTitle}
         albumTitle="Summer"
-        onUpload={handleUpload}
+        uploadedBy="kai"
         onDelete={handleDelete}
       />
     )
 
     expect(screen.getByText('Summer')).toBeInTheDocument()
+    expect(screen.getByText('Загрузил: kai')).toBeInTheDocument()
     expect(screen.getByText(fullTitle)).toHaveAttribute('title', fullTitle)
-    fireEvent.click(screen.getByRole('button', { name: 'Загрузить' }))
+    expect(screen.queryByRole('button', { name: 'Загрузить' })).not.toBeInTheDocument()
     fireEvent.click(screen.getByRole('button', { name: 'Удалить' }))
-    expect(handleUpload).toHaveBeenCalledTimes(1)
     expect(handleDelete).toHaveBeenCalledTimes(1)
+  })
+
+  it('exposes favorite state and calls the toggle action', () => {
+    const handleFavoriteToggle = jest.fn()
+
+    render(
+      <ImageCard
+        src="/favorite.jpg"
+        alt="Favorite image"
+        isFavorite
+        onFavoriteToggle={handleFavoriteToggle}
+      />
+    )
+
+    const favoriteButton = screen.getByRole('button', { name: 'Убрать из избранного' })
+
+    expect(favoriteButton).toHaveAttribute('aria-pressed', 'true')
+    fireEvent.click(favoriteButton)
+    expect(handleFavoriteToggle).toHaveBeenCalledTimes(1)
   })
 })

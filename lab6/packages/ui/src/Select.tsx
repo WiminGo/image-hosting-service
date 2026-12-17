@@ -20,10 +20,13 @@ export const Select: React.FC<SelectProps> = ({
   options,
   placeholder = 'Выберите...'
 }) => {
+  const selectId = React.useId()
+
   return (
     <div className="ui-select">
-      <label className="ui-select__label">{label}</label>
+      <label className="ui-select__label" htmlFor={selectId}>{label}</label>
       <select
+        id={selectId}
         className="ui-select__field"
         value={value}
         onChange={(e) => onChange(e.target.value)}

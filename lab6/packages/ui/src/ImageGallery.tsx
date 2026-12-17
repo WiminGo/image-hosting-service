@@ -6,22 +6,27 @@ export interface ImageGalleryItem {
   id: string
   src: string
   title: string
+  createdAt?: string
+  albumTitle?: string
+  uploadedBy?: string
+  canDelete?: boolean
+  isFavorite?: boolean
 }
 
 export interface ImageGalleryProps {
   images: ImageGalleryItem[]
-  albumTitle: string
+  albumTitle?: string
   onImageClick: (image: ImageGalleryItem) => void
-  onUpload: () => void
-  onDelete: (image: ImageGalleryItem) => void
+  onDelete?: (image: ImageGalleryItem) => void
+  onFavoriteToggle?: (image: ImageGalleryItem) => void
 }
 
 export const ImageGallery: React.FC<ImageGalleryProps> = ({
   images,
   albumTitle,
   onImageClick,
-  onUpload,
   onDelete,
+  onFavoriteToggle,
 }) => (
   <div className="images-grid">
     {images.map((image) => (
@@ -30,10 +35,12 @@ export const ImageGallery: React.FC<ImageGalleryProps> = ({
         src={image.src}
         alt={image.title}
         title={image.title}
-        albumTitle={albumTitle}
+        albumTitle={image.albumTitle ?? albumTitle}
+        uploadedBy={image.uploadedBy}
+        isFavorite={image.isFavorite}
         onClick={() => onImageClick(image)}
-        onUpload={onUpload}
-        onDelete={() => onDelete(image)}
+        onDelete={onDelete && image.canDelete ? () => onDelete(image) : undefined}
+        onFavoriteToggle={onFavoriteToggle ? () => onFavoriteToggle(image) : undefined}
       />
     ))}
   </div>

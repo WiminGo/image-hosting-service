@@ -9,7 +9,7 @@ import { useAlbums } from '../context/albumsContext'
 const AlbumPage = () => {
   const { id } = useParams<{ id: string }>()
   const navigate = useNavigate()
-  const { albums, removeImage } = useAlbums()
+  const { albums, removeImage, setFavorite } = useAlbums()
   const [error, setError] = useState('')
   const album = albums.find((item) => item.id === id)
 
@@ -22,6 +22,7 @@ const AlbumPage = () => {
       <div className="page-head">
         <div>
           <h1 className="page-title">{album.title}</h1>
+          <p className="album-visibility">{album.isShared ? 'Общий альбом' : 'Личный альбом'}</p>
           <p className="page-subtitle">
             {album.images.length} {album.images.length === 1 ? 'изображение' : 'изображений'} в этом альбоме
           </p>
@@ -36,10 +37,13 @@ const AlbumPage = () => {
         images={album.images}
         albumTitle={album.title}
         onImageClick={(image) => navigate(`/image/${image.id}`)}
-        onUpload={() => navigate(`/upload?albumId=${album.id}`)}
         onDelete={(image) => {
           setError('')
           void removeImage(image.id).catch((failure: Error) => setError(failure.message))
+        }}
+        onFavoriteToggle={(image) => {
+          setError('')
+          void setFavorite(image.id, !image.isFavorite).catch((failure: Error) => setError(failure.message))
         }}
       />
     </>
