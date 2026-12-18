@@ -331,38 +331,6 @@ export const createApp = ({ dbFile, uploadDir }: AppOptions) => {
     res.json({ isFavorite: result.isFavorite })
   })
 
-  app.put('/api/images/:id/favorite', (req: Request, res: Response) => {
-    const user = readUserForRequest(req)
-
-    if (!user) {
-      res.status(401).json({ error: 'Для продолжения войдите в аккаунт' })
-
-      return
-    }
-
-    if (typeof req.body?.isFavorite !== 'boolean') {
-      res.status(400).json({ error: 'Укажите состояние избранного' })
-
-      return
-    }
-
-    const result = store.setImageFavorite(req.params.id, user.id, req.body.isFavorite)
-
-    if (result.status === 'not-found') {
-      res.status(404).json({ error: 'Изображение не найдено' })
-
-      return
-    }
-
-    if (result.status === 'forbidden') {
-      res.status(403).json({ error: 'Нет доступа к этому изображению' })
-
-      return
-    }
-
-    res.json({ isFavorite: result.isFavorite })
-  })
-
   app.delete('/api/images/:id', (req: Request, res: Response) => {
     const user = readUserForRequest(req)
 
